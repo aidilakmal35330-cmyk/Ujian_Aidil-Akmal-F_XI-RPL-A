@@ -1,33 +1,148 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Web Peminjaman Alat</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-200 text-black-700 font-sans antialiased">
-    <header class="bg-gray-800 shadow-sm sticky top-0 z-50  p-4">
-    <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-4">
-    <h1 class="text-2xl font-bold text-white">Web Peminjaman Alat</h1>
-    <nav>
-        <ul>
-        <li class="flex gap-6">
-            <a href="alat.html" class="hover:bg-blue-300 text-white p-1 rounded-xl transition-all duration-300 font-bold">Alat</a>
-            <a href="kategori_alat.html" class="hover:bg-blue-300 text-white p-1 rounded-xl transition-all duration-300 font-bold">Kategori</a>
-            <a href="peminjaman.html" class="hover:bg-blue-300 text-white p-1 rounded-xl transition-all duration-300 font-bold">Peminjaman</a>
-        </li>
-        </ul>
-    </nav>
-</div>
+
+<body class="bg-gray-100 text-gray-700 font-sans antialiased">
+
+    <!-- Navbar -->
+    <header class="bg-gray-800 shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
+            <h1 class="text-2xl font-bold text-white">
+                Web Peminjaman Alat
+            </h1>
+
+            <nav>
+                <ul class="flex gap-6">
+                    <li><a href="alat.html" class="bg-blue-500 text-white p-2 rounded-lg font-bold">Alat</a></li>
+                    <li><a href="kategori_alat.html" class="hover:bg-blue-500 text-white p-2 rounded-lg">Kategori</a></li>
+                    <li><a href="peminjaman.html" class="hover:bg-blue-500 text-white p-2 rounded-lg">Peminjaman</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-<section id="alat" class="mb-8 px-4">
-    <div class="mb-4 flex justify-between items-center mt-10">
-        <h2 class="text-xl font-bold">Kelola Alat</h2>
-       <p class="text-gray-600">Daftar Alat Yang Ada</p>
-    </div>
-    <a href="#tambah"
-    class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-300 text-6">
-    + Tambah Alat</a>
+
+    <!-- Konten -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Kelola Alat</h2>
+            <p class="text-gray-500 mt-1">Daftar alat yang tersedia</p>
+        </div>
+
+        <!-- Pencarian dan Tambah -->
+        <div class="flex flex-col md:flex-row justify-between gap-4 mb-6">
+
+            <input
+                type="text"
+                id="cari"
+                placeholder="Cari nama alat..."
+                class="border border-gray-300 rounded-lg px-4 py-2 w-full md:w-80">
+
+            <button
+                onclick="bukaForm()"
+                class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                + Tambah Alat
+            </button>
+
+        </div>
+
+        <!-- Form -->
+        <div id="formAlat" class="hidden bg-white p-6 rounded-xl shadow mb-6">
+
+            <h3 class="text-xl font-bold mb-4" id="judulForm">Tambah Alat</h3>
+
+            <form id="formInput">
+
+                <input type="hidden" id="indexAlat">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <div>
+                        <label class="block mb-2 font-semibold">Nama Alat</label>
+                        <input type="text" id="nama" required
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-semibold">Kategori</label>
+                        <select id="kategori" required class="w-full border rounded-lg p-2">
+                            <option value="">Pilih Kategori</option>
+                            <option>Elektronik</option>
+                            <option>Komputer</option>
+                            <option>Peralatan Praktik</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-semibold">Jumlah</label>
+                        <input type="number" id="jumlah" min="1" required
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block mb-2 font-semibold">Kondisi</label>
+                        <select id="kondisi" required class="w-full border rounded-lg p-2">
+                            <option value="">Pilih Kondisi</option>
+                            <option>Baik</option>
+                            <option>Rusak</option>
+                            <option>Perbaikan</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="flex gap-3 mt-5">
+                    <button type="submit"
+                        class="bg-blue-500 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
+                        Simpan
+                    </button>
+
+                    <button type="button" onclick="tutupForm()"
+                        class="bg-gray-500 hover:bg-gray-700 text-white px-5 py-2 rounded-lg">
+                        Batal
+                    </button>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Tabel -->
+        <div class="bg-white rounded-xl shadow overflow-x-auto">
+
+            <table class="w-full text-left border-collapse">
+
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="p-4">No</th>
+                        <th class="p-4">Nama Alat</th>
+                        <th class="p-4">Kategori</th>
+                        <th class="p-4">Jumlah</th>
+                        <th class="p-4">Kondisi</th>
+                        <th class="p-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarAlat"></tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-5 mt-10">
+        © 2026 Web Peminjaman Alat
+    </footer>
+
+    <!-- Memanggil JavaScript -->
+    <script src="js/alat.js"></script>
+
 </body>
 </html>

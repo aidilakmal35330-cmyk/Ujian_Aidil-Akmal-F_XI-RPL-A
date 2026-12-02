@@ -1,24 +1,151 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Peminjaman Alat</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 </head>
-<body class="bg-gray-200 text-black-700 font-sans antialiased">
-    <header class="bg-gray-800 text-white p-4">
-    <div class="container mx-auto flex justify-between items-center">
-    <h1 class="text-2xl font-bold">Web Peminjaman Alat</h1>
-    <nav>
-        <ul class="flex space-x-4">
-            <li><a href="alat.html" class="hover:bg-blue-200 hover:text-black-300 p-1 rounded-xl transition-all duration-300 font-bold">Alat</a></li>
-            <li><a href="kategori_alat.html" class="hover:bg-blue-200 hover:text-black-300 p-1 rounded-xl transition-all duration-300 font-bold">Kategori</a></li>
-            <li><a href="peminjaman.html" class="hover:bg-blue-200 hover:text-black-300 p-1 rounded-xl transition-all duration-300 font-bold">Peminjaman</a></li>
-        </ul>
-    </nav>
-</div>
+
+<body class="bg-gray-100 text-gray-700 font-sans">
+
+    <!-- Navbar -->
+    <header class="bg-gray-800 shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center px-6 py-5">
+            <h1 class="text-2xl font-bold text-white">Web Peminjaman Alat</h1>
+
+            <nav>
+                <ul class="flex gap-6">
+                    <li><a href="alat.html" class="text-white hover:bg-blue-500 p-2 rounded-lg">Alat</a></li>
+                    <li><a href="kategori_alat.html" class="text-white hover:bg-blue-500 p-2 rounded-lg">Kategori</a></li>
+                    <li><a href="peminjaman.html" class="bg-blue-500 text-white p-2 rounded-lg">Peminjaman</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
-    
+
+    <!-- Konten -->
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">Kelola Peminjaman</h2>
+            <p class="text-gray-500">Daftar transaksi peminjaman alat</p>
+        </div>
+
+        <!-- Tambah -->
+        <div class="mb-6">
+            <button onclick="bukaForm()"
+                class="bg-blue-500 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-lg">
+                + Tambah Peminjaman
+            </button>
+        </div>
+
+        <!-- Form -->
+        <div id="formPeminjaman" class="hidden bg-white p-6 rounded-xl shadow mb-6">
+
+            <h3 id="judulForm" class="text-xl font-bold mb-4">
+                Tambah Peminjaman
+            </h3>
+
+            <form id="formInput">
+
+                <input type="hidden" id="indexPeminjaman">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                    <div>
+                        <label class="block font-semibold mb-2">Nama Peminjam</label>
+                        <input type="text" id="namaPeminjam" required
+                            placeholder="Masukkan nama peminjam"
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Kelas</label>
+                        <input type="text" id="kelas" required
+                            placeholder="Masukkan kelas"
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Jumlah Pinjam</label>
+                        <input type="number" id="jumlah" min="1" required
+                            placeholder="Masukkan jumlah"
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Tanggal Pinjam</label>
+                        <input type="date" id="tanggalPinjam" required
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Tanggal Kembali</label>
+                        <input type="date" id="tanggalKembali" required
+                            class="w-full border rounded-lg p-2">
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold mb-2">Status</label>
+                        <select id="status" required
+                            class="w-full border rounded-lg p-2">
+                            <option value="Dipinjam">Dipinjam</option>
+                            <option value="Dikembalikan">Dikembalikan</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="flex gap-3 mt-5">
+
+                    <button type="submit"
+                        class="bg-blue-500 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
+                        Simpan
+                    </button>
+
+                    <button type="button" onclick="tutupForm()"
+                        class="bg-gray-500 hover:bg-gray-700 text-white px-5 py-2 rounded-lg">
+                        Batal
+                    </button>
+
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Tabel -->
+        <div class="bg-white rounded-xl shadow overflow-x-auto">
+
+            <table class="w-full text-left">
+
+                <thead class="bg-gray-800 text-white">
+                    <tr>
+                        <th class="p-4">No</th>
+                        <th class="p-4">Peminjam</th>
+                        <th class="p-4">Kelas</th>
+                        <th class="p-4">Jumlah</th>
+                        <th class="p-4">Tanggal Pinjam</th>
+                        <th class="p-4">Tanggal Kembali</th>
+                        <th class="p-4">Status</th>
+                        <th class="p-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+
+                <tbody id="daftarPeminjaman"></tbody>
+
+            </table>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-5 mt-10">
+        © 2026 Web Peminjaman Alat
+    </footer>
+
+    <script src="js/peminjaman.js"></script>
+
 </body>
 </html>
